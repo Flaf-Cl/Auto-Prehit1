@@ -9,6 +9,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.sound.PositionedSoundInstance;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
@@ -16,6 +17,8 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.SwordItem;
 import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
@@ -23,6 +26,9 @@ import net.minecraft.util.hit.HitResult;
 public class AutoPreHitClient implements ClientModInitializer {
 
     private static KeyBinding toggleKey;
+    private static final SoundEvent TOGGLE_ON = SoundEvent.of(new Identifier("autoprehit", "toggle_on"));
+    private static final SoundEvent TOGGLE_OFF = SoundEvent.of(new Identifier("autoprehit", "toggle_off"));
+
     private static boolean enabled = false;
     private static int lastTargetId = -1;
     private static int prevSlot = -1;
@@ -49,6 +55,8 @@ public class AutoPreHitClient implements ClientModInitializer {
     private static void toggle(MinecraftClient client) {
         enabled = !enabled;
         lastTargetId = -1;
+        client.getSoundManager().play(
+                PositionedSoundInstance.master(enabled ? TOGGLE_ON : TOGGLE_OFF, 1.0f, 1.0f));
         if (!enabled) {
             restore(client);
         }
