@@ -1,0 +1,4 @@
+{
+  "toggle_on":  { "sounds": [ "autoprehit:toggle_on" ],  "subtitle": "AutoPreHit on" },
+  "toggle_off": { "sounds": [ "autoprehit:toggle_off" ], "subtitle": "AutoPreHit off" }
+}
